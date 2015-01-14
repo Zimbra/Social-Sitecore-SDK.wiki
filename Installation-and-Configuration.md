@@ -1,5 +1,5 @@
 ## Base Installation into Sitecore
-These steps assume you have successfully installed both Sitecore a
+These steps assume you have successfully installed both Sitecore site and a Zimbra Social site.
 
 Step 1: **Clone** the Repository.
 
