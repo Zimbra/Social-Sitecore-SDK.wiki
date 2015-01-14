@@ -63,3 +63,13 @@ Step 5: **Modify** the zimbra.config file as needed
 
 ####The Host node
 This is the definition for an SDK Remote host.  Generally you only need one and can use the one specified though we recommend altering the Guid id.  You can have multiple and would do so by adding additional host nodes with a unique name and unique guid id.  A scenario where you may want this is if your Sitecore install has multiple sites and you want to use different configuration for each.  a <host /> node inherits all the settings from the <hosts /> node but can be set individually on the host node for a value specific to that host.
+
+##Important Considerations
+
+**You may have to alter the membership node in the Sitecore web.config.**  The SDK attempts to autogenerate users on the Zimbra Social and uses the minPasswordLength property currently to do that if its specified.  In Sitecore if its set it must be set to a value greater than or equal to the setting fro Zimbra social which is generally 6 or more.
+
+**If you use domains in your username, double check the username pattern in Zimbra Social**.  The username regualr expression pattern for Zimbra Social may not like the \ for domain enabled accounts.  You can alter this in the Integrated Forms Authentication Plugin configuration in Zimbra social.
+
+**Admin is not allowed in Zimbra Social By default**.  The SDK cannot create accounts named admin automatically because that username is reserved and banned.  Avoid this user if possible or for development remove it from the Zimbra social banned user names.
+
+**Accounts must be unique and have an email address.** If your users do not have an email address they cannot be sync'd to Zimbra social.  Also if that email is not unique or the username is not unique it will also fail.
