@@ -36,6 +36,7 @@ Every API call begins with getting a host:
 var host = Zimbra.Social.RemotingSDK.Sitecore.Api.GetHost("website")
 ```
 
+
 ####Executing Remote Methods
 To execute a remote method you use the *Host.ExecuteMethod(string api,string method,params[] object arguments)* member.
 
@@ -65,4 +66,11 @@ var host = Zimbra.Social.RemotingSDK.Sitecore.Api.GetHost("website");
 Hashtable options = new HashTable();
 options.Add("PageSize",20);
 dynamic blog = host.ExecuteMethod("core_v2_group","List",options);
+```
+
+####Executing Remote Properties
+Properties are the easiest calls becasue they contain no arguments.  To execute a remote property you use the *Host.GetProperty(string api,string propertyName)* member.
+```c#
+var host = Zimbra.Social.RemotingSDK.Sitecore.Api.GetHost("website");
+dynamic user = host.GetProperty("core_v2_user","Accessing");
 ```
