@@ -1,4 +1,4 @@
-
+Be sure to start with the [Installation and Configuration Guide](https://github.com/Zimbra/Social-Sitecore-SDK/wiki/Installation-and-Configuration)
 
 The SDK relies heavily on [dynamic](http://msdn.microsoft.com/en-us/library/dd264736.aspx) objects.  Basically dynamic objects are objects that bypass normal type checking and are assumed to support any operation.  This allows us to create a facade around our in-process API types remotely without actually having to create strongly typed versions of those entities.  So when you get a blog post for example, you can interact it with it like it was a strongly typed blog post even though its not.  It also means as we add properties to the entities on the Zimbra Social side, they are available without any change remotely.  The downside is you do not get intellisense as you would with a strongly typed object.
 
