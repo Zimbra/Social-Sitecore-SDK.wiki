@@ -1,6 +1,6 @@
 Be sure to start with the [Installation and Configuration Guide](https://github.com/Zimbra/Social-Sitecore-SDK/wiki/Installation-and-Configuration)
 
-The SDK relies heavily on [dynamic](http://msdn.microsoft.com/en-us/library/dd264736.aspx) objects.  Basically dynamic objects are objects that bypass normal type checking and are assumed to support any operation.  This allows us to create a facade around our in-process API types remotely without actually having to create strongly typed versions of those entities.  So when you get a blog post for example, you can interact it with it like it was a strongly typed blog post even though its not.  It also means as we add properties to the entities on the Zimbra Social side, they are available without any change remotely.  The downside is you do not get intellisense as you would with a strongly typed object.
+The SDK relies heavily on [dynamic](http://msdn.microsoft.com/en-us/library/dd264736.aspx) objects.  Basically dynamic objects are objects that bypass normal type checking and are assumed to support any operation.  This allows us to create a facade around our in-process API types remotely without actually having to create strongly typed versions of those entities.  So when you get a blog post for example, you can interact it with it like it was a strongly typed blog post even though its not.  It also means as we add properties to the entities on the Zimbra Social side, they are available without any change remotely.  The downside is you do not get intellisense as you would with a strongly typed object.  This SDK also still allows you to interact with REST XML and or JSON responses if you wish.
 
 ###First Things First: Creating and Getting a Host
 The host, in the SDK is type SitecoreHost is the primary point of interaction in the SDK.  It is responsible for all the work going on behind the scenes and it is through it you will interact with the Remoting API.
@@ -27,8 +27,10 @@ var host = Zimbra.Social.RemotingSDK.Sitecore.Api.GetHost("website",true)
 ```
 
 The **'true'** parameter tells the get process to look and load if it doesn't exist.  It is optional and is **false** by default
+>###NOTICE:  The following information is no longer accurate and will be updated soon
 
 ###Making API Calls
+
 When you are excuting against the API, you are actually remotely executing the widget API, so you should refer to the widget API documentation in the Zimbra Social developer documentation for a reference.
 
 Every API call begins with getting a host:
