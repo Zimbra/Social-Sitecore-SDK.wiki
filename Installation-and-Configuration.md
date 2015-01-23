@@ -10,7 +10,7 @@ Step 2: **Build** the SDK.  To compile the SDK you will need to obtain some dlls
 Step 3: **Copy** files to Sitecore
 - *.dll -> Sitecore's Website/bin folder.  Be sure that you used the same Sitecore dlls when you built the SDK as the site you are deploying to.
 - [SDK Root]/src/Web/App_Config/zimbra.config -> [Sitecore Web]/App_Config/Include. **NOTE:** You will want to backup this file and merge it if you had a previous installation
-- [SDK Root]/src/Web/rsw.ashx|oauth.ashx -> [Sitecore Web] root. These can be changed in the zimbra.config if needed.
+- [SDK Root]/src/Web/oauth.ashx -> [Sitecore Web] root. These can be changed in the zimbra.config if needed.
 Step 4: **Create** and OAuth Client in Zimbra Social
 You can follow the instructions here:[http://community.zimbra.com/developers/w/developer85/45135.how-to-configure-zimbra-social-for-oauth-client-applications](http://community.zimbra.com/developers/w/developer85/45135.how-to-configure-zimbra-social-for-oauth-client-applications) to learn how to do this. For the SDK specifically you need to make sure to set the following:
 - **Client Type**:Confidential
@@ -23,7 +23,6 @@ Step 5: **Modify** the zimbra.config file as needed
 
 ```xml
  <hosts 
-		    callbackUrl="~/rsw.ashx"
 		    cookieName="evoUser"
 		    defaultLanguageKey="en-US" 
 		    defaultUsername="Anonymous"  
@@ -44,7 +43,6 @@ Step 5: **Modify** the zimbra.config file as needed
          
       </hosts>
 ```
-- **callbackUrl**:The relative path to the rsw.ashx file
 - **cookieName**: The name of the cookie used to store authenticated user information
 - **defaultLanguageKey**: The default language used by the connector
 - **defaultUsername**: When no user is authenticated this user is used
