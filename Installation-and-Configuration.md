@@ -11,6 +11,7 @@ Step 3: **Copy** files to Sitecore
 - *.dll -> Sitecore's Website/bin folder.  Be sure that you used the same Sitecore dlls when you built the SDK as the site you are deploying to.
 - [SDK Root]/src/Web/App_Config/zimbra.config -> [Sitecore Web]/App_Config/Include. **NOTE:** You will want to backup this file and merge it if you had a previous installation
 - [SDK Root]/src/Web/oauth.ashx -> [Sitecore Web] root. These can be changed in the zimbra.config if needed.
+
 Step 4: **Create** and OAuth Client in Zimbra Social
 You can follow the instructions here:[http://community.zimbra.com/developers/w/developer85/45135.how-to-configure-zimbra-social-for-oauth-client-applications](http://community.zimbra.com/developers/w/developer85/45135.how-to-configure-zimbra-social-for-oauth-client-applications) to learn how to do this. For the SDK specifically you need to make sure to set the following:
 - **Client Type**:Confidential
